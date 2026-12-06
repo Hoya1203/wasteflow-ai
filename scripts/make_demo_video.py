@@ -436,7 +436,7 @@ def build_narration() -> list[str]:
         "Sushi cannot go: raw seafood past two hours is a hard block. It goes to a licensed "
         "processor, and the ledger records why.",
 
-        "Three partners, four collections. Capacity, cold chain, allergens and arrival are checked "
+        "Three partners, five collections. Capacity, cold chain, allergens and arrival are checked "
         "per item. The soup misses every pickup, so it becomes a staff meal.",
 
         "Then the boring part: 453 kilos of CO2e avoided, 89 meals, 715,000 won redirected. Each "
