@@ -37,7 +37,10 @@ def main() -> int:
 
     errors: list[str] = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=str(CHROME), env=env)
+        kwargs = {"env": env}
+        if CHROME.exists():
+            kwargs["executable_path"] = str(CHROME)
+        browser = p.chromium.launch(**kwargs)
         page = browser.new_page(viewport={"width": 1920, "height": 1080})
         page.on("console", lambda msg: errors.append(f"{msg.type}: {msg.text}")
                 if msg.type == "error" else None)
