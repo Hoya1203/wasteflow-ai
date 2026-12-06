@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "note": "Demo partners for Busan, KR. Names and capacities are illustrative; replace with signed partners before a live pilot.",
+  "recipients": [
+    {
+      "id": "gwangalli-community-kitchen",
+      "name": "Gwangalli Community Kitchen",
+      "kind": "community_kitchen",
+      "contact": "Gwangalli Social Welfare Centre, meal service",
+      "accepts": [
+        "cooked_protein",
+        "fried",
+        "cooked_plant",
+        "soup",
+        "grain",
+        "bakery",
+        "fermented"
+      ],
+      "capacity_kg": 22,
+      "cold_chain": true,
+      "allergen_capable": false,
+      "need_servings": 120,
+      "vehicle": "reefer van (volunteer)",
+      "note": "Serves a 21:30 supper line; can reheat sealed hotel pans."
+    },
+    {
+      "id": "sarang-night-shelter",
+      "name": "Sarang Night Shelter",
+      "kind": "shelter",
+      "contact": "Sarang Night Shelter, intake desk",
+      "accepts": [
+        "cooked_protein",
+        "fried",
+        "cooked_plant",
+        "soup",
+        "grain",
+        "bakery"
+      ],
+      "capacity_kg": 12,
+      "cold_chain": false,
+      "allergen_capable": false,
+      "need_servings": 60,
+      "vehicle": "staff car",
+      "note": "No refrigeration on site: food must arrive hot or shelf-stable and be eaten within 90 minutes."
+    },
+    {
+      "id": "busan-foodbank",
+      "name": "Busan Food Bank",
+      "kind": "food_bank",
+      "contact": "Busan Food Bank, cold-chain dock",
+      "accepts": [
+        "cooked_protein",
+        "fried",
+        "cooked_plant",
+        "soup",
+        "grain",
+        "bakery",
+        "dessert",
+        "fermented"
+      ],
+      "capacity_kg": 120,
+      "cold_chain": true,
+      "allergen_capable": true,
+      "need_servings": 400,
+      "vehicle": "1t refrigerated truck",
+      "note": "Accepts labelled allergen items; redistributes next morning."
+    },
+    {
+      "id": "greenloop-compost",
+      "name": "GreenLoop Compost",
+      "kind": "processor",
+      "contact": "GreenLoop, licensed food-waste processor",
+      "accepts": [
+        "cooked_protein",
+        "cooked_plant",
+        "soup",
+        "grain",
+        "raw_seafood",
+        "cut_produce",
+        "bakery",
+        "dessert",
+        "fermented",
+        "fried"
+      ],
+      "capacity_kg": 9999,
+      "cold_chain": false,
+      "allergen_capable": false,
+      "need_servings": 0,
+      "vehicle": "collection truck",
+      "note": "Licensed processor; closed-loop composting with biogas recovery."
+    }
+  ]
+}

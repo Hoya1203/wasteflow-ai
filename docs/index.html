@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteFlow AI — kitchen surplus, routed and proven</title>
+  <meta name="description" content="A deterministic safety gate, recipient matcher and hash-chained diversion ledger for food-service surplus. Runs with no server and no API keys." />
+  <meta name="theme-color" content="#0b110e" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 7h16M6 11h12M8 15h8M10 19h4" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="brand-name">Waste<em>Flow</em></span>
+      <span class="brand-sub">diversion ops</span>
+    </div>
+    <div class="ctx">
+      <b id="ctxVenue">—</b>
+      <span class="sep"></span>
+      <span id="ctxService">—</span>
+    </div>
+    <div class="controls">
+      <label class="select">
+        <select id="scenarioSelect" aria-label="Kitchen and service"></select>
+      </label>
+      <div class="clock"><span>LOG TIME</span><b id="clock">—</b></div>
+      <button id="planBtn" class="btn primary">Plan surplus</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="rail">
+      <nav class="nav" id="nav" aria-label="Sections">
+        <button class="navbtn on" data-tab="plan"><span class="num">01</span> Plan</button>
+        <button class="navbtn" data-tab="routes"><span class="num">02</span> Collections</button>
+        <button class="navbtn" data-tab="impact"><span class="num">03</span> Impact</button>
+        <button class="navbtn" data-tab="ledger"><span class="num">04</span> Ledger</button>
+        <button class="navbtn" data-tab="method"><span class="num">05</span> Method</button>
+      </nav>
+
+      <section class="rail-card">
+        <h3>Tonight</h3>
+        <div id="nightCard"></div>
+      </section>
+
+      <section class="rail-card">
+        <h3>Safety gate</h3>
+        <div id="gateCard"></div>
+      </section>
+
+      <section class="rail-card">
+        <h3>Run mode</h3>
+        <p id="modeCard">Deterministic engine. No model in the decision path; every number is a rule or a named factor.</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <!-- ------------------------------------------------------------ plan -->
+      <section class="view on" id="view-plan">
+        <div class="view-head">
+          <div>
+            <h1>Tonight's diversion plan</h1>
+            <p id="planSub">Every surplus line is classified, matched to a recipient and sealed into a receipt log.</p>
+          </div>
+          <div class="stamp">
+            <span id="planId">—</span><br />
+            <span id="planStamp">—</span>
+          </div>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="grid-plan">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Surplus log</h2>
+              <span class="hint" id="logHint">—</span>
+            </div>
+            <table class="items">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="r">Kg</th>
+                  <th>Window</th>
+                  <th>Destination</th>
+                  <th>Collection</th>
+                </tr>
+              </thead>
+              <tbody id="itemRows"></tbody>
+            </table>
+          </div>
+
+          <div class="col-stack">
+            <div class="panel">
+              <div class="panel-head"><h2>Diversion</h2><span class="hint" id="divHint">—</span></div>
+              <div class="panel-body">
+                <div class="divbar" id="divbar"></div>
+                <div class="legend" id="legend"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Plan trace</h2><span class="hint">deterministic</span></div>
+              <div class="panel-body"><div class="trace" id="trace"></div></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Collections</h2><span class="hint" id="collHint">—</span></div>
+              <div class="panel-body"><div class="mini-routes" id="miniRoutes"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote">
+          <span>Click any line to see the full rule trace.</span>
+          <span class="mono" id="footPlan">—</span>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- routes -->
+      <section class="view" id="view-routes">
+        <div class="view-head">
+          <div>
+            <h1>Four collections, one decision</h1>
+            <p>Donate what can travel, feed staff what cannot, compost the rest. Capacity, cold chain, allergens and arrival time are checked per item.</p>
+          </div>
+          <div class="stamp"><span id="routeStamp">—</span></div>
+        </div>
+        <div class="routes-grid" id="routeCards"></div>
+
+        <div class="panel panel-gap">
+          <div class="panel-head"><h2>What decided each assignment</h2><span class="hint">capacity · cold chain · allergens · arrival</span></div>
+          <div class="panel-body"><div class="constraint-grid" id="constraints"></div></div>
+        </div>
+
+        <div class="footnote">
+          <span>Pickup windows are the partner's real receiving hours, not a target.</span>
+          <span class="mono" id="footRoutes">—</span>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- impact -->
+      <section class="view" id="view-impact">
+        <div class="view-head">
+          <div>
+            <h1>What the diversion is worth</h1>
+            <p>Kilograms are measured at the pan. Meals use 450 g per serving. Emission factors are named parameters, not a black box.</p>
+          </div>
+          <div class="stamp"><span id="impactStamp">—</span></div>
+        </div>
+
+        <div class="kpis" id="impactKpis"></div>
+
+        <div class="impact-grid">
+          <div class="col-stack">
+            <div class="panel">
+              <div class="panel-head"><h2>Where the kilograms go</h2><span class="hint" id="impHint">—</span></div>
+              <div class="panel-body"><div class="bars" id="impBars"></div></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Projected season</h2><span class="hint" id="seasonHint">—</span></div>
+              <div class="panel-body">
+                <div class="season" id="season"></div>
+                <p class="muted" id="seasonNote" style="margin:12px 0 0;font-size:11.5px;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="panel">
+              <div class="panel-head"><h2>Baseline and credit</h2><span class="hint">per kg</span></div>
+              <div class="panel-body">
+                <table class="factors" id="factorTable"></table>
+                <ul class="refs" id="refs"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-gap">
+          <div class="panel-head"><h2>Contribution by destination</h2><span class="hint">kg · CO2e · meals · value</span></div>
+          <table class="items">
+            <thead>
+              <tr>
+                <th>Destination</th>
+                <th class="r">Kg</th>
+                <th class="r">CO2e kg</th>
+                <th class="r">Meals</th>
+                <th class="r">Cost avoided</th>
+                <th class="r">Food value</th>
+              </tr>
+            </thead>
+            <tbody id="contribRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- ledger -->
+      <section class="view" id="view-ledger">
+        <div class="view-head">
+          <div>
+            <h1>Diversion ledger</h1>
+            <p>Every line is hashed with the previous hash. Change a kilogram and the chain breaks — that is the point.</p>
+          </div>
+          <div class="stamp"><span id="ledgerStamp">—</span></div>
+        </div>
+
+        <div class="status-banner" id="ledgerBanner">
+          <span class="mark" id="ledgerMark">SEALED</span>
+          <span class="grow" id="ledgerStatus">—</span>
+          <button class="btn small" id="verifyBtn">Verify chain</button>
+          <button class="btn small" id="tamperBtn">Test tamper</button>
+        </div>
+
+        <div class="ledger-sum" id="ledgerSum"></div>
+
+        <div class="panel">
+          <table class="items" id="ledgerTable">
+            <thead>
+              <tr>
+                <th class="r">#</th>
+                <th>Item</th>
+                <th>Destination</th>
+                <th class="r">Kg</th>
+                <th>Hash</th>
+                <th>Previous</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- method -->
+      <section class="view" id="view-method">
+        <div class="view-head">
+          <div>
+            <h1>Method</h1>
+            <p>The theme is not bolted on: food safety is the hard part of rescuing food, so safety is the engine, not a checkbox.</p>
+          </div>
+          <div class="stamp"><span id="methodStamp">—</span></div>
+        </div>
+
+        <div class="method-flow" id="methodFlow"></div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>Ten rules, in order</h2><span class="hint">S1–S10</span></div>
+            <div class="panel-body"><div class="rulelist" id="ruleList"></div></div>
+          </div>
+
+          <div class="col-stack">
+            <div class="panel">
+              <div class="panel-head"><h2>What runs where</h2><span class="hint">v1.0.0</span></div>
+              <div class="panel-body"><div class="kvlist" id="stackList"></div></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>API</h2><span class="hint">FastAPI</span></div>
+              <div class="panel-body"><div class="kvlist" id="apiList"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote">
+          <span>Demo partners and capacities are illustrative; every factor is replaceable with local figures.</span>
+          <span class="mono" id="footMethod">—</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="dh">
+      <div>
+        <div class="cat" id="dCat">—</div>
+        <h2 id="dName">—</h2>
+      </div>
+      <button class="x" id="dClose" aria-label="Close">×</button>
+    </div>
+    <div class="db" id="dBody"></div>
+  </aside>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

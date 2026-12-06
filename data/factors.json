@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "note": "Every factor is a named parameter so a city or operator can replace it with a local figure. The defaults are mid-range literature values, not measurements from a specific kitchen.",
+  "processing_co2e_kg_per_kg": 0.72,
+  "processing_cost_krw_per_kg": 150,
+  "donation_transport_co2e_kg_per_kg": 0.05,
+  "donation_logistics_krw_per_kg": 45,
+  "compost_co2e_kg_per_kg": 0.18,
+  "compost_cost_krw_per_kg": 60,
+  "meals_kg_per_meal": 0.45,
+  "references": [
+    {
+      "id": "waste_index_2024",
+      "label": "UNEP Food Waste Index Report 2024",
+      "detail": "1.05 Gt of food wasted in 2022, 19% of food available to consumers; food service accounts for 290 Mt (28%). Food loss and waste generates 8-10% of global GHG emissions.",
+      "url": "https://www.unep.org/resources/publication/food-waste-index-report-2024"
+    },
+    {
+      "id": "korea_waste_stats",
+      "label": "Korea Ministry of Environment / Korea Environment Corporation",
+      "detail": "About 14,000 t of food waste per day in 2023 (28.7% of all waste); treatment cost around KRW 150,000 per tonne; about 8.85 Mt CO2e per year from food waste.",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148950794"
+    },
+    {
+      "id": "poore_nemecek",
+      "label": "Poore & Nemecek (2018), Science",
+      "detail": "Life-cycle GHG intensities per kg of food, used as the range behind the per-item production factors in the catalog.",
+      "url": "https://www.science.org/doi/10.1126/science.aaq0216"
+    },
+    {
+      "id": "fda_food_code",
+      "label": "FDA Food Code 2022, Time/Temperature Control for Safety",
+      "detail": "Hot holding at or above 57 C (135 F), cold holding at or below 5 C (41 F), and the 2-hour / 4-hour time-as-a-control limits used by the safety gate.",
+      "url": "https://www.fda.gov/food/retail-food-protection/fda-food-code"
+    }
+  ]
+}
